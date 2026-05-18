@@ -1,121 +1,129 @@
 /* ============================================================
-   GTA VI FAN PAGE COLOR SYSTEM
+   GTA VI HEADER LAB
    ============================================================ */
 
-/*
-CSS Colors
-- named e.g blue, green
-- hex e.g #FFFFFF
-- rgb e.g rgb(255,255,255)
-- rgba includes transparency
-*/
+:root{
 
-:root {
+    /* COLORS */
 
-    /* ===============================
-       BACKGROUND COLORS
-       =============================== */
+    --bg-dark: #08131f;
+    --bg-card: #102030;
 
-    --col-bg-deep: #08131f;
-    --col-bg-mid: #102030;
-    --col-bg-light: rgba(16, 32, 48, 0.82);
+    --primary: #ff4f87;
+    --secondary: #00d5d8;
 
-    /* ===============================
-       PRIMARY ACCENT COLORS
-       =============================== */
+    --text-light: #fff8f2;
+    --text-muted: #b7c7d1;
 
-    --col-cyan: #00d5d8;
-    --col-cyan-light: #4ff6ea;
-    --col-coral: #ff4f87;
-    --col-pink-soft: #ff9bb3;
-    --col-sunset: #ff9f43;
-    --col-amber: #ffc46b;
+    /* FONTS */
 
-    /* ===============================
-       TEXT COLORS
-       =============================== */
+    --heading-font: Arial, sans-serif;
 
-    --col-cream: #fff8f2;
-    --col-muted: #7ea0b3;
-
-    /* ===============================
-       FONT SYSTEM
-       =============================== */
-
-    /* Heading font */
-    --font-heading: "Young Serif", serif;
-
-    /* Body font with fallback fonts */
-    --font-body: "Instrument Sans", Arial, sans-serif;
+    --body-font: Verdana, sans-serif;
 }
 
 
-/* ===============================
-   GLOBAL STYLES
-   =============================== */
+/* ============================================================
+   GLOBAL RESET
+   ============================================================ */
 
 *{
+
     margin: 0;
+
     padding: 0;
+
     box-sizing: border-box;
 }
 
 
-/* ===============================
+/* ============================================================
    BODY
-   =============================== */
+   ============================================================ */
 
 body{
 
-    background-color: var(--col-bg-deep);
+    background-color: var(--bg-dark);
 
-    color: var(--col-cream);
+    color: var(--text-light);
 
-    font-family: var(--font-body);
+    font-family: var(--body-font);
 
-    line-height: 1.6;
+    line-height: 1.7;
 
     padding: 20px;
 }
 
 
-/* ===============================
+/* ============================================================
    HEADER
-   =============================== */
+   ============================================================ */
 
 header{
 
+    padding: 30px;
+
+    margin-bottom: 20px;
+
+    border: 3px solid var(--secondary);
+
     text-align: center;
 
-    padding: 30px;
+    border-radius: 10px;
 }
 
 
-h1{
+/* ============================================================
+   HEADER H1
+   ============================================================ */
 
-    font-family: var(--font-heading);
+header h1{
 
-    color: var(--col-coral);
+    color: var(--primary);
 
-    font-size: 3rem;
+    font-size: 48px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
 
     margin-bottom: 15px;
+
+    font-family: var(--heading-font);
 }
 
 
-/* ===============================
+/* ============================================================
+   BOLD TEXT
+   ============================================================ */
+
+b{
+
+    color: var(--secondary);
+}
+
+
+/* ============================================================
    NAVIGATION
-   =============================== */
+   ============================================================ */
+
+nav{
+
+    margin-bottom: 25px;
+}
+
 
 nav ul{
 
     list-style: none;
 
-    margin-top: 20px;
+    text-align: center;
 }
 
 
-nav ul li{
+/* DIRECT CHILD SELECTOR */
+
+nav > ul > li{
 
     display: inline-block;
 
@@ -123,57 +131,77 @@ nav ul li{
 }
 
 
+/* DESCENDANT SELECTOR */
+
 nav ul li a{
 
-    color: var(--col-cyan);
+    color: var(--text-light);
 
     text-decoration: none;
 
-    font-weight: bold;
+    padding: 10px 15px;
+
+    border: 1px solid var(--secondary);
+
+    border-radius: 5px;
 }
 
 
 nav ul li a:hover{
 
-    color: var(--col-coral);
+    background-color: var(--secondary);
+
+    color: black;
 }
 
 
-/* ===============================
-   MAIN CONTENT
-   =============================== */
+/* ============================================================
+   MAIN
+   ============================================================ */
 
 main{
 
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+
 section{
 
-    background-color: var(--col-bg-light);
+    background-color: var(--bg-card);
 
     padding: 25px;
 
     margin-bottom: 25px;
 
+    border-left: 5px solid var(--primary);
+
     border-radius: 10px;
 }
 
 
+/* ============================================================
+   HEADINGS
+   ============================================================ */
+
 h2{
 
-    font-family: var(--font-heading);
-
-    color: var(--col-cyan);
+    color: var(--secondary);
 
     margin-bottom: 15px;
+
+    text-transform: capitalize;
+
+    letter-spacing: 2px;
 }
 
 
 h4, h5{
 
-    color: var(--col-pink-soft);
+    color: var(--primary);
 
     margin-top: 15px;
 
@@ -181,21 +209,27 @@ h4, h5{
 }
 
 
+/* ============================================================
+   PARAGRAPHS
+   ============================================================ */
+
 p{
+
+    color: var(--text-muted);
 
     margin-bottom: 15px;
 
-    color: var(--col-cream);
+    line-height: 1.8;
 }
 
 
-/* ===============================
+/* ============================================================
    LISTS
-   =============================== */
+   ============================================================ */
 
 ul, ol{
 
-    margin-left: 25px;
+    margin-left: 30px;
 
     margin-bottom: 15px;
 }
@@ -207,23 +241,23 @@ li{
 }
 
 
-/* ===============================
+/* ============================================================
    IMAGE
-   =============================== */
+   ============================================================ */
 
 img{
+
+    border: 3px solid var(--secondary);
 
     border-radius: 10px;
 
     margin-top: 15px;
-
-    max-width: 100%;
 }
 
 
-/* ===============================
+/* ============================================================
    FOOTER
-   =============================== */
+   ============================================================ */
 
 footer{
 
@@ -231,13 +265,15 @@ footer{
 
     margin-top: 30px;
 
-    color: var(--col-muted);
+    padding: 20px;
+
+    color: var(--text-muted);
 }
 
 
 hr{
 
-    margin-bottom: 15px;
+    border: 1px solid var(--secondary);
 
-    border: 1px solid var(--col-muted);
+    margin-bottom: 15px;
 }
