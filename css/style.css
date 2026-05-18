@@ -1,74 +1,243 @@
 /* ============================================================
    GTA VI FAN PAGE COLOR SYSTEM
-   Inspired by the official GTA VI visual style
-   ============================================================ 
-  
-   CSS Colors
-    - named e.g. blue, green (limited)
-    - hex - use hexadecimal values (0-9A-F) e.g. #RRGGBB #FFFFFF(white), #000000(black) - (Most common in web design)
-    - rgb - use 0-255 e.g. rgb(255,255,255) -white, rgb(0,0,0) - black
-    - rgba same as rgb but includes a transparency value between 0-1 (0 = invisible 1 = fully visible) (last item) e.g rgba(25,55,66,0.5) 
-*/
+   ============================================================ */
 
 /*
-:root targets the <html> element.
-It is the highest-level element on the page.
-Variables defined here become available everywhere in the stylesheet.
+CSS Colors
+- named e.g blue, green
+- hex e.g #FFFFFF
+- rgb e.g rgb(255,255,255)
+- rgba includes transparency
 */
 
- 
 :root {
 
     /* ===============================
        BACKGROUND COLORS
        =============================== */
 
-    /* Deep night blue */
     --col-bg-deep: #08131f;
-
-    /* Main dark surface */
     --col-bg-mid: #102030;
-
-    /* Transparent glass effect */
     --col-bg-light: rgba(16, 32, 48, 0.82);
 
     /* ===============================
        PRIMARY ACCENT COLORS
        =============================== */
 
-    /* Neon cyan */
     --col-cyan: #00d5d8;
-
-    /* Bright electric cyan */
     --col-cyan-light: #4ff6ea;
-
-    /* GTA VI pink/coral */
     --col-coral: #ff4f87;
-
-    /* Soft neon pink */
     --col-pink-soft: #ff9bb3;
-
-    /* Sunset orange */
     --col-sunset: #ff9f43;
-
-    /* Warm amber */
     --col-amber: #ffc46b;
 
     /* ===============================
        TEXT COLORS
        =============================== */
 
-    /* Main light text */
     --col-cream: #fff8f2;
-
-    /* Secondary muted text */
     --col-muted: #7ea0b3;
+
+    /* ===============================
+       FONT SYSTEM
+       =============================== */
+
+    /* Heading font */
+    --font-heading: "Young Serif", serif;
+
+    /* Body font with fallback fonts */
+    --font-body: "Instrument Sans", Arial, sans-serif;
 }
 
-/*
-example usage
-using the var keyword*/
+
+/* ===============================
+   GLOBAL STYLES
+   =============================== */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ===============================
+   BODY
+   =============================== */
 
 body{
-    color: var(--col-coral)
+
+    background-color: var(--col-bg-deep);
+
+    color: var(--col-cream);
+
+    font-family: var(--font-body);
+
+    line-height: 1.6;
+
+    padding: 20px;
+}
+
+
+/* ===============================
+   HEADER
+   =============================== */
+
+header{
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+h1{
+
+    font-family: var(--font-heading);
+
+    color: var(--col-coral);
+
+    font-size: 3rem;
+
+    margin-bottom: 15px;
+}
+
+
+/* ===============================
+   NAVIGATION
+   =============================== */
+
+nav ul{
+
+    list-style: none;
+
+    margin-top: 20px;
+}
+
+
+nav ul li{
+
+    display: inline-block;
+
+    margin: 10px;
+}
+
+
+nav ul li a{
+
+    color: var(--col-cyan);
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+nav ul li a:hover{
+
+    color: var(--col-coral);
+}
+
+
+/* ===============================
+   MAIN CONTENT
+   =============================== */
+
+main{
+
+    margin-top: 30px;
+}
+
+
+section{
+
+    background-color: var(--col-bg-light);
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+}
+
+
+h2{
+
+    font-family: var(--font-heading);
+
+    color: var(--col-cyan);
+
+    margin-bottom: 15px;
+}
+
+
+h4, h5{
+
+    color: var(--col-pink-soft);
+
+    margin-top: 15px;
+
+    margin-bottom: 10px;
+}
+
+
+p{
+
+    margin-bottom: 15px;
+
+    color: var(--col-cream);
+}
+
+
+/* ===============================
+   LISTS
+   =============================== */
+
+ul, ol{
+
+    margin-left: 25px;
+
+    margin-bottom: 15px;
+}
+
+
+li{
+
+    margin-bottom: 8px;
+}
+
+
+/* ===============================
+   IMAGE
+   =============================== */
+
+img{
+
+    border-radius: 10px;
+
+    margin-top: 15px;
+
+    max-width: 100%;
+}
+
+
+/* ===============================
+   FOOTER
+   =============================== */
+
+footer{
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    color: var(--col-muted);
+}
+
+
+hr{
+
+    margin-bottom: 15px;
+
+    border: 1px solid var(--col-muted);
 }
