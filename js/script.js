@@ -1,53 +1,129 @@
-/*let age=20;
-var course ="BBIT";
-const university = "Strathmore University";
+let age = 20;
+var course = "BBIT";
+const university = "Strathmore University";  
 
-//let age=22
-//var course ="BCOM"
-//const university = "KCA University"
-if (true){
-  let time = "11:30"
-  var day = "Monday"
-  const year =2024
+// Fixed scope: Declare variables outside if you need them outside
+let time;
+let day;
+let year;
+
+if (true) {
+    time = "11:30";
+    day = "4th";
+    year = 2026;
 }
-console.log(year)*/
+console.log(time); 
+console.log(day); 
+console.log(year);
 
-/**
- * function that caclute the are of a rectangle
- * @param {int} height
- * @param {int} width
- * @return area
- */
-
-function calculateArea(height , width)
-{
-  if ( height == null )
-    {
-    return console.log('Height missing !')
-    
+function calculateArea(length, width) {
+    if (length == null) {
+        console.log("length is not defined");
+        return;
     }
-  else if (width == null )
-    {
-    return console.log('width missing !')
+    if (width == null) {
+        console.log("width is not defined");
+        return;
     }
-  else
-    {
-    let area = height * width
-    return area
-    }
+    let area = length * width;
+    return area;
 }
-console.log(calculateArea(20,3))
-console.log(calculateArea(20))
-console.log(calculateArea())
 
-//function expression
-const add = function (number_1 , number_2)
-{
-  return number_1 +  number_2
+console.log(calculateArea(20, 3));  // one output 60
+console.log(calculateArea(20));     // one output width missing!
+console.log(calculateArea());       // height missing! or??
+
+/*Javascript Arrays */
+const scores = [26, 56, 58, 69, 82];
+
+//access array_name[index]
+//82
+console.log(scores[4]);
+//69
+console.log(scores[3]);
+//26
+console.log(scores[0]);
+
+let student_name = ["Odhiambo", "Onywanda", "Moretti", "Kiprotich"];
+//Print out kiprotich
+console.log(student_name[3]);
+
+let governors = [
+    [47, "Johnson Sakaja"],
+    [1, "Abdullswamad Sherrif"],
+    [21, "Irungu Kang'ata"]
+];
+//printing out governor of county number one
+console.log("The governor of county number: ",governors[1][0], "is ",governors[1][1]);
+
+//map(perform an operation on each element)
+let doubled = scores.map(x => x * 2);//multiply each score by 2
+console.log(doubled);
+
+//properties
+//the class has j students (student_names)
+console.log("The class has ", student_name.length, "students");
+
+//kenya has b govenors
+console.log("Kenya has ", governors.length, "Governors");
+
+//for in
+for(let index in scores){
+    console.log(scores[index]);
 }
-console.log(add(4,2))
+//for of
+for(let score of scores){
+    console.log(score);
+}
+//forEach
+scores.forEach(function(score){
+    console.log("score: ", score);
+});
 
-//arrow Functions
-const multiply = ( x , y ) => x * y;
+const student = {
+    name: "Alice",
+    age = 20,
+    passed: true,
+    grade: 'A',
+    "Admission number ": 220890,
+    course: "BBIT",
+    group: "2A",
+    attendance: 20,
+    addAttendance: function(){
+        this.attendance += 1;
+    }
+};
 
-console.log(multiply (2,3))
+//accessing items
+//student name
+console.log('My name is',
+    student.name," from ",
+    student["Admission number"],
+    " university"
+);
+
+
+//a method in the object
+student.addAttendance(); //add attendance by 1 
+console.log(student.attendance); //21
+
+//array of objects
+let student = [
+    {adm: 223252, name: "Blessing"},
+    {adm: 192977, name: "Ryan"},
+    {adm: 183380, name: "Ambrose"},
+    {adm: 2204941, name: "neema"}
+];
+//print out the name of all students in bbit_2b using a loop
+student.forEach(function(student){
+    console.log(student.name);
+});
+
+//getting the keys of an object as an array
+console.log(student.keys())
+
+//getting the values of an object as an array
+console.log(student.values().toArray())
+
+//getting both keys and values of an object as an array
+console.log(student.entries().toArray())
