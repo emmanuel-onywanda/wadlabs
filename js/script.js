@@ -150,6 +150,51 @@ console.log(allNavLinks);
 //getting an element
 let aboutParagraph = document.querySelector("#about p");
 
-//change its text
-aboutParagraph.textContent = "This text was changed!";
+//change its text 
+aboutParagraph.textContent = "this was changed !";
 aboutParagraph.style.color = "red";
+
+//setting-setter - udpdating the page from js
+
+//via the DOM
+previewImage.setAttribute("title", "New Title of Image");
+previewImage.setAttribute("alt", "New alternative text for the image");
+console.log(previewImage.alt);
+console.log(previewImage.title);
+
+//Event Handling- Events (user events - button key events,scroll)
+
+//get the element of interest - button with an id of changeTextBtn 
+let changeTextBtn = document.querySelector("#changeTextBtn");
+let demoText = document.querySelector("#demoText");
+
+//we are handling the click event for the button with an id of the changeTextBtn
+changeTextBtn.addEventListener("click", function(event){
+    console.log("someone clicked me!")
+    demoText.textContent = "I have been changed when you clicked";
+    demoText.style.color = "orange";
+    demoText.style.fontSize = "16px";
+});
+
+//use case 2 
+let highSelection = document.querySelector("#highlightBtn");
+highSelection.addEventListener("click", function(event){
+    //one
+    document.querySelector("#about").classList.toggle("section-highlight");
+
+    //highlight all the sections
+    //document.querySelectorAll("section").classlist.toggle("section-highlight");
+    document.querySelectorAll("section").forEach(function(section){
+        section.classList.toggle("section-highlight");
+    
+    });
+
+});
+
+// get the textbox with id name input
+document.querySelector("#nameInput").addEventListener("input");
+document.querySelector("#nameInput").addEventListener("input",function(Event){
+
+    document.querySelector("#nameOutput").textContent =
+    "Hello "+ document.querySelector("#nameInput").value + "!";
+});
