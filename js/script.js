@@ -1,229 +1,245 @@
-/**let age =20;
-//var course ="BBIT";
-//const university ="Strathmore University";
-//an external js file (.js)(.css)(.html)
-// variables and types
-// scope (const & let are block scoped, )var is global
-//let age =22;
-//ar course ="BCIS";
-//const university ="Strathmore University";
+//let age =20;
+//var course = "BBIT";
+//const university = "Strathmore";
+// redeclare
+//let age =40;
+//var course = "BBIT";
+//const university = "Strathmoree";
 
-//age=40;
-//course="BBA";
+//if (true){
+  //  let time ="11:30";
+//var day = "4th";
+//const year = "2026";
 
-//if(true){
-    //let time ="1:30";
-//var day ="4th";
-    //const year =2026;
-}
-//console.log(time);
-console.log(day);
-console.log(year);*/
+//}
 
-/** @param{int} length
-*@param{int}width
-*@returns area 
- */  
+//console.log(day);
+//console.log(year);
 
 
-// function definition
-function calculateArea(length, width){
-    if(length ==null){
-        console.log('height missing!')
-    }else if (width == null){
-        console.log('width missing!')
-    } else{ 
-        let area = length * width;
-    return area;
 
+/**
+ * 
+ * @param {int} height 
+ * @param {int} width 
+ * @returns area
+ */
+function calculateArea(height, width){
+     if(height ==  null){
+        console.log("Height missing")
+    }else if(width==null) {
+        console.log("width missing")
+    }else{
+        let area= height * width
+        return area
+        
     }
     
-    //console.log("Function calculateArea ");
-    //alert("Function called/ executed");
-}
-// returning a value is not printing out
-// function call executtion called
-console.log(calculateArea(20,3));// a function call
-console.log(calculateArea(20));
-console.log(calculateArea());
-// function expression
-const add = function( number1, number2){
-    return number1 + number2;
+    //console.log("function calculateArea")
+    //alert("Function called/executed");
 }
 
-console.log(add(4,2));
+console.log(calculateArea(20,3))
+console.log(calculateArea(20))
+console.log(calculateArea())
 
-// arrow function
-const multiply = (x, y) => x * y;
-console.log(multiply(4,2));
 
-/** Javascript Arrays (related) */
+
+//function expression
+const add =function(number_1, number_2){
+    return number_1 +  number_2
+}
+
+console.log(add(4,2))
+
+//arrow functions
+const multiply = (x,y) => x * y;
+console.log(multiply(2,5));
+
+
+/**Javascript Arrays(related) */
 const scores = [45, 56, 67, 67, 78];
-
-// access array_name[index]
+//Acessing array elements
 
 //78
 console.log(scores[4]);
-//67
-console.log(scores[3]);
+
 //67
 console.log(scores[2]);
-//56
-console.log(scores[1]);
+
 //45
 console.log(scores[0]);
 
-let student_names = ["Joshua","Micheal","Bethel","Josiah"];
-// print out Joshua
-console.log(student_names[0]);
+//56
+console.log(scores[1]);
 
-let governors =[
-    [ 47,"J.S"],
-    [1, "A.S"],
-    [21,"I.K"]
+let student_names = ["Omondi", "Wafula", "Kiprotich", "Nyambane", "Toipan"];
+
+//Print out Kiprotich on console window
+console.log(student_names[2]);
+
+let governors = [
+    [46,"Johnson Sakaja",],
+    [1,"Abdullswamad Sherrif"],
+    [21,"Irungu Kanga'ata"],
+
+
+
 ];
-console.log("The governor of county", governors[0][0],"is",governors[0][1]);
 
-// map (perform an operation on each element)
- let doubled = scores.map(x=> x*2); // multiply each score by 2
+//The governor of county number 1 is Abdullswamad Sherrif
+console.log("The governor of county number " , governors[1][0] + " is " , governors[1][1]);
+
+//map(perform an operation oneach element of the array)
+ let doubled = scores.map(x=>x*2); // multiply each score by 2
 console.log(doubled);
 
-// array Properties
-//  The class has j students (student_names)
-console.log("The class has ", student_names.length , " students");
 
+//properties
+//The class has j students (student_names)
+console.log("The class has " + student_names.length + " students");
 
-// Kenya has b governors
-console.log("Kenya has ", governors.length , " governors");
+//kenya has b governors
+console.log("Kenya has " + governors.length + " governors");
 
-// for loop 
-for( let index in scores){
+//for in loop
+for(let index in scores){
     console.log(scores[index]);
-} 
-/** they have the same output */
-// for of 
-for ( let score of scores){
- console.log(score);
 }
-/** gives same output */
-// forEach 
-scores.forEach (function (score){
-    console.log("score: ", score);
+
+//for of loop
+
+for(let score of scores){
+    console.log(score);
+}
+
+//for each loop
+scores.forEach(function(score){
+    console.log("score: " , score);
 });
 
-// Objects in Java Script
-const student ={
-      name : "Barbie" ,
-      age: 20,
-      passed : true,
-      grade : "A",
-      "admission number": 111111,
-      course: "BBIT",
-      group : "2A",
-      attendance : 20,
-      addAttendance : function (){
-        // this.attendance += 1;
+const student = {
+    name: "Alice",
+    age: 20,
+    passed: true,
+    grade: 'A',
+    "admission number": 183380,       
+    course: "BBIT",
+    group: "2A",
+    attendance: 20,
+    addAttendance: function(){
         this.attendance = this.attendance + 1;
-      }
+    }
 };
 
-// accessing items 
-//student name 
-console.log( "My name is", student.name, student["admission number"], " I am ", student.age ,"years old");
+//accessing object properties
 
-student.addAttendance();
-console.log( "My attendance is ", student.attendance ,"hours");
+//name
+console.log("My name is " + student.name + " from " + student["admission number"] + " university.");
 
-// array of objects
-let bbit_2a_students=[
-    { adm: 223251 , name: "Blessing"},
-    { adm: 192977 , name: "Rayan"},
-    { adm: 215232 , name: "Holly"},
-    { adm: 779291 , name: "Peepa"}
+//a method in the student object
+student.addAttendance(); // add 1 to attendance
+console.log(student.attendance); // print the updated 
+
+//array of objects
+let bbit_2b_students = [
+    {adm : 223251, name: "Blesing"},
+    {adm : 192977, name: "Ryan"},
+    {adm : 220024, name: "Ambrose"},
+    {adm : 220941, name: "Neema"},
 ];
 
-// print out names using FOREACH
-bbit_2a_students.forEach(function(student){
-    console.log(student.name); 
+//Print out the names of all students in bbit_2b using a for each loop
+bbit_2b_students.forEach(function(student){
+    console.log(student.name);
 });
-//@TO DO : Show looping of objects
-// getting the keys of an object as an array
-console.log( Object.keys(student));
-// getting the values of an object as an array
-console.log( Object.values(student));
-// getting the keys and values of an object as an array
-console.log( Object.entries(student));
-/**Object.keys(student).forEach(function(key){
-    console.log(key + ": " + student[key]);
-}); */
 
-/** DOM- Document Object Model(Tree- like structure) its an interface in which we can access different elements of our page */
-console.log(document);
-console.log(document);
-// Elements on our page(variables)
-const heading = document.querySelector("#mainHeading");
-console.log(heading);
-const previewImage = document.querySelector("img");
-console.log(previewImage);
-const aboutSection = document.getElementById('about');
+//@TODO: show looping of objects
+//getting keys of objects as an array
+console.log(Object.keys(student));
 
-//all sections
-const allSections = document.querySelectorAll('section');
-console.log(allSections);
+//Object.keys(student).forEach(function(key){
+  //  console.log(key + ": " + student[key]);
+//});    
 
-const allNavLinks = document.querySelectorAll("nav a");
-console.log(allNavLinks);
+//getting values of objects as an array
+console.log(Object.values(student));
 
-//getting an element
-let aboutParagraph = document.querySelector("#about p");
+//getting entries of objects as an array
+console.log(Object.entries(student));
 
-//change its text
-aboutParagraph.textContent = "This text was changed";
+/* DOM - document object model (tree-like structure)
+    - The DOM is a programming interface for HTML and XML documents. It represents the page so that programs can change the document structure, style, and content. The DOM represents the document as nodes and objects; that way, programming languages can interact with the page.
+    - The Document Object Model (DOM) is a cross-platform and language-independent interface that treats an XML or HTML document as a tree structure wherein each node is an object representing a part of the document. */
 
-// changing css
-aboutParagraph.style.color= "blue";
+    console.log(document);
 
-// setting/settter - updating page from js
-// via the DOM document Object Model
+    //elements on our page(variables)
+    const heading = document.querySelector("#mainHeading");
+    console.log(heading);
 
-previewImage.setAttribute("title","New Title of Image");
-previewImage.setAttribute("alt","New alternate text for the image");
-// observing the change
-console.log(previewImage.alt);
-console.log(previewImage.title);
 
-// Event Handling - Events (user events - click , scrol key events)
-// get the element of interest - button with an Id of changeTextBtn
-let changeTextBtn = document.querySelector("#changeTextBtn");
-let demoText = document.querySelector("#demoText");
-// we are handling the click event for the button with an id of changeTextBtn
-changeTextBtn.addEventListener("click", function(event){
-    console.log("someone clicked me!");
-    demoText.textContent = "I changed when you clicked me";
-    demoText.style.color = "pink";
-    demoText.style.fontSize = "16px";
-});
-// use Case 2 
-let highlightSectionsBtn = document.querySelector("#highlightSectionsBtn");
-highlightSectionsBtn.addEventListener("click", function(event){
-    // one
-    document.querySelector("#about").classList.toggle("section-highlight");
-    //highlight all the sections
-    //document.querySelectorAll("section").classList.toggle("section-highlight");
-    
+    const previewImage = document.querySelector("img");
+    console.log(previewImage);
+
+    const aboutSection = document.getElementById("about");
+    console.log(aboutSection);
+
+    const allSections = document.querySelectorAll("section");
+    console.log(allSections);
+
+    const allNavLinks = document.querySelectorAll("nav a");
+    console.log(allNavLinks);
+
+    let aboutParagraph = document.querySelector("#about p");
+    //change the text of the about paragraph
+    aboutParagraph.textContent = "This text was changed. ";
+    aboutParagraph.style.color = "red";
+
+    //setting/setter - updating page from js
+
+    //via the DOM
+    previewImage.setAttribute("title" , "New Title of Image");
+    previewImage.setAttribute("alt" , "New Alternate text for the image");
+    console.log(previewImage.alt);
+    console.log(previewImage.title);
+
+    //Event Handling  - Events(user events - click ,key events, scroll events, mouse events, form events, etc )
+
+    //get element of interest - button with an id of changeTextBtn
+    let changeTextBtn = document.querySelector("#changeTextBtn");
+    let demoText = document.querySelector("#demoText");
+
+    //we are handling the click event for the button with an id of changeTextBtn
+
+    changeTextBtn.addEventListener("click", function(event){
+        console.log("Someone clicked me!");
+        demoText.textContent = "I have been changed when I was  clicked!";
+        demoText.style.color = "blue";
+        demoText.style.fontSize = "16px";
+    });
+
+    //use case 2
+
+    let highlightSectionsBtn = document.querySelector("#highlightSectionsBtn");
+    highlightSectionsBtn.addEventListener("click", function(event){
+        document.querySelector("#about").classList.toggle("section-highlight"); 
+        //highlight all the sections on the page
     document.querySelectorAll("section").forEach(function(section){
         section.classList.toggle("section-highlight");
+      });
+
     });
-    
-});
+
+    //get the textbox with id nameInput
+    document.querySelector("#nameInput").addEventListener("input" ,function(event){
+        document.querySelector("#nameOutput").textContent = 
+        "Hello, " + document.querySelector("#nameInput").value + "!";
+
+    });
 
 
-// get the textbox with id nameInput
-document.querySelector("#nameInput").addEventListener("input",function(event){
-    document.querySelector("#nameOutput").textContent = "Hello " + document.querySelector("#nameInput").value +"!";
-});
-
-//use case 4 - character counter
+    //use case 4 - character counter
 let gtaCommentTextArea = document.querySelector("#commentInput");
 let charCountParagraph = document.querySelector("#charCount");
 
@@ -234,6 +250,7 @@ gtaCommentTextArea.addEventListener("input",function(e){
     //console.log("number of Characters: ", numberOfChars);
     //update the Paragraph
     charCountParagraph.textContent = "Characters :" + numberOfChars;
+
 
     //prevent the user from typing over 12 characters
     if(numberOfChars >=12){
@@ -246,6 +263,8 @@ gtaCommentTextArea.addEventListener("input",function(e){
         // number of words
     });
 
+
+    
     //use case 5 - keyboard EventSource
     let keyOutputParagraph = document.querySelector("#keyOutput");
     // the event listener
@@ -273,6 +292,14 @@ gtaCommentTextArea.addEventListener("input",function(e){
         let button = document.createElement("button");
         button.textContent = "Delete";
         li.textContent = wishListInputValue;
+
+        //we are going to add an event listener with the new dynamic element
+        button.addEventListener("click", event=>{
+           li.remove(); // remove the li that contains the button that was clicked
+        });
+
+
+
         li.appendChild(button);
 
         // we append the list to the ul
@@ -281,4 +308,75 @@ gtaCommentTextArea.addEventListener("input",function(e){
         wishListInput.value ="";
     }
 
+    });
+
+    //case 6b - delete items from the wish list
+    let deleteButtons = document.querySelectorAll("#wishlistItems button");
+    console.log(deleteButtons);
+
+    //loop through the buttons 
+    deleteButtons.forEach(button=>{
+        button.addEventListener("click", event=>{
+           // console.log("Delete button clicked");
+           //querySelector returns the first matching element in the document
+
+           //let first_li = document.querySelector("#wishlistItems li");
+          // first_li.remove();
+
+          button.closest("li").remove(); // remove the li that contains the button that was clicked
+
+          //button.parentElement.remove(); // remove the li that contains the button that was clicked
+
+
+
+
+        });
+    });
+
+    //case 7 - form submission
+    //show what the user typed in the input fields when the form is submitted
+    let submitButton = document.querySelector("#feedbackForm button");
+    let feedbackForm= document.querySelector("#feedbackForm");
+    let feedbackOutput = document.querySelector("#feedbackOutput");
+    feedbackForm.addEventListener("submit", event=>{
+        // prevent the form from being submitted normally
+        event.preventDefault(); 
+
+       // console.log("submit button clicked");
+       //get the values of the input fields
+       const name = document.querySelector("#fanName");//name
+       const email = document.querySelector("#fanEmail");//email
+       const message = document.querySelector("#fanMessage");//message
+
+       feedbackOutput.innerHTML = 
+       "<strong>Fan Feedback Submitted</strong><br>" +
+       "<p>Name: " + name.value + "</p>" +
+       "<p>Email: " + email.value + "</p>" +
+       "<p>Message: " + message.value + "</p>";
+
+       //clear the input fields
+       
+       name.value = "";
+       email.value = "";
+       message.value = "";
+
+       //add sucesss styles
+         feedbackOutput.classList.add("success-text");
+        
+    });
+
+
+    // Forgotten
+    let resetBtn = document.querySelector("#resetBtn");
+    resetBtn.addEventListener("click", event=>{
+        //undo the changed text
+        demoText.textContent = "Click the button to modify this text using javascript";
+        demoText.style.color = "white";
+        demoText.style.fontSize = "16px";
+
+        //undo the highlight of sections
+        //toggle will remove if present and add if not present
+        document.querySelectorAll("section").forEach(function(section){
+            section.classList.toggle("section-highlight");
+          });
     });
